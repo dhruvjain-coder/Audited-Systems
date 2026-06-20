@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueAudit - Interactive System Vulnerability & Fortification Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cyber-grid">
+    <div class="glow-effect"></div>
+    
+    <header class="cyber-header">
+        <div class="header-logo">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 11l2 2 4-4"/>
+                </svg>
+            </div>
+            <h1>BLUEAUDIT <span class="sub-logo">// FRAMEWORK FOR BLUE TEAM DEFENSE</span></h1>
+        </div>
+        
+        <div class="sys-status">
+            <span class="status-indicator online"></span>
+            <span class="status-text" id="status-terminal">[SYS_INIT] Establishing baseline... [OK]</span>
+        </div>
+
+        <div class="header-controls">
+            <div class="os-selector-group">
+                <span class="selector-label">Target OS:</span>
+                <button class="os-btn active" data-os="windows" id="btn-win">
+                    <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                        <path d="M0 3.449L9.75 2.1v9.45H0V3.449zM0 12.45h9.75v9.45L0 20.551v-8.1zM10.8 1.95L24 0v11.55H10.8V1.95zM10.8 12.45H24v11.55l-13.2-1.95v-9.6z"/>
+                    </svg>
+                    Windows
+                </button>
+                <button class="os-btn" data-os="macos" id="btn-mac">
+                    <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.5-.64.73-1.2 1.87-1.05 2.97 1.12.09 2.27-.57 3-1.41z"/>
+                    </svg>
+                    macOS
+                </button>
+            </div>
+            <div class="time-display" id="time-widget">13:52:01</div>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Section: The Blueprint to Fortification (Banner Flow) -->
+        <section class="blueprint-section card-border">
+            <h2 class="section-title"><span class="accent-number">01</span> The Blueprint to Fortification</h2>
+            <div class="blueprint-flow">
+                <div class="flow-step" id="flow-step-input">
+                    <div class="flow-badge">INPUT</div>
+                    <h3>Establishing Baseline</h3>
+                    <p>Determine system state, software builds, and active network ports.</p>
+                    <div class="flow-axiom">Axiom 1: You cannot secure what you do not know exists.</div>
+                </div>
+                <div class="flow-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+                <div class="flow-step" id="flow-step-process">
+                    <div class="flow-badge">PROCESS</div>
+                    <h3>Methodical Inspection</h3>
+                    <p>Cross-reference settings against local vulnerability rules & privileges.</p>
+                </div>
+                <div class="flow-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+                <div class="flow-step" id="flow-step-output">
+                    <div class="flow-badge">OUTPUT</div>
+                    <h3>Threat Reporting</h3>
+                    <p>Deliver actionable risk intelligence and dynamic remediation plan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Left Column: Auditing & Command Center -->
+        <div class="left-column">
+            <!-- 4-Step Interactive Checklist -->
+            <section class="checklist-section card-border">
+                <div class="checklist-header">
+                    <h2 class="section-title"><span class="accent-number">02</span> Vulnerability Audit Checklist</h2>
+                    <div class="checklist-progress">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="checklist-progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text" id="checklist-progress-text">0/8 Audits Passed</span>
+                    </div>
+                </div>
+
+                <!-- Tabs navigation -->
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-step="1">
+                        <span class="step-num">Step 1</span>
+                        <span class="step-title">Identity</span>
+                    </button>
+                    <button class="tab-btn" data-step="2">
+                        <span class="step-num">Step 2</span>
+                        <span class="step-title">Patching</span>
+                    </button>
+                    <button class="tab-btn" data-step="3">
+                        <span class="step-num">Step 3</span>
+                        <span class="step-title">Human Perimeter</span>
+                    </button>
+                    <button class="tab-btn" data-step="4">
+                        <span class="step-num">Step 4</span>
+                        <span class="step-title">Network</span>
+                    </button>
+                </div>
+
+                <!-- Tabs contents -->
+                <div class="tabs-content">
+                    <!-- Step 1: Identity Front Door -->
+                    <div class="tab-pane active" id="pane-step-1">
+                        <div class="pane-intro">
+                            <h3>Checklist Step 1: The Identity Front Door</h3>
+                            <p>Defend identity perimeters by shifting from weak legacy protocols to modern standards (NIST 800-63B).</p>
+                        </div>
+                        
+                        <div class="audit-card" data-audit-id="password_strength">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Passwords & Passphrases</h4>
+                                    <p class="desc-legacy">Legacy: Complex requirements with forced periodic expiration.</p>
+                                    <p class="desc-modern">NIST 800-63B: Strong passphrases, focus on memory length, no forced expiry unless compromised.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Legacy</button>
+                                    <button class="toggle-option pass" data-status="pass">NIST Standard</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="mfa_status">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Multi-Factor Authentication (MFA)</h4>
+                                    <p class="desc-legacy">Legacy: Out-of-band SMS or voice codes (Vulnerable to interception).</p>
+                                    <p class="desc-modern">NIST 800-63B: Phishing-resistant FIDO2/WebAuthn or device-tied Passkeys.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">SMS / None</button>
+                                    <button class="toggle-option pass" data-status="pass">FIDO2 / Passkey</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Software Decay & Patch Management -->
+                    <div class="tab-pane" id="pane-step-2">
+                        <div class="pane-intro">
+                            <h3>Checklist Step 2: Software Decay & Patch Management</h3>
+                            <p>Assess OS update enforcements, browser patches, and audit shadow applications. "Delaying an update is explicitly accepting a risk."</p>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="os_updates">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>OS Auto-Updates Enforcement</h4>
+                                    <p class="desc-legacy">Manual updates checking, or delayed updates policy.</p>
+                                    <p class="desc-modern">Automated critical and security patches checking is fully active.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Manual</button>
+                                    <button class="toggle-option pass" data-status="pass">Enforced Auto</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="shadow_apps">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Shadow IT & Non-Essential Apps Audit</h4>
+                                    <p class="desc-legacy">Unmonitored third-party applications running in system user spaces.</p>
+                                    <p class="desc-modern">Approved baseline applications only. Non-compliant apps audited & removed.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Unchecked</button>
+                                    <button class="toggle-option pass" data-status="pass">Audited</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Auditing the Human Perimeter -->
+                    <div class="tab-pane" id="pane-step-3">
+                        <div class="pane-intro">
+                            <h3>Checklist Step 3: Auditing the Human Perimeter</h3>
+                            <p>Verify administrative privileges, behavioral hygiene, and mitigate misconfigurations like guest accounts.</p>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="guest_account">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Guest Account Vulnerability</h4>
+                                    <p class="desc-legacy">Guest/unauthenticated local account enabled (High Risk for privilege escalation).</p>
+                                    <p class="desc-modern">Guest accounts fully disabled or removed from system perimeter.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Enabled</button>
+                                    <button class="toggle-option pass" data-status="pass">Disabled</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="admin_rights">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Privilege Creep & Admin Rights</h4>
+                                    <p class="desc-legacy">Multiple local admin accounts or lingering user profiles with administrative rights.</p>
+                                    <p class="desc-modern">Enforcement of Least Privilege. Only designated authorized administrator accounts active.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Over-privileged</button>
+                                    <button class="toggle-option pass" data-status="pass">Least Privilege</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Network & Endpoint Hygiene -->
+                    <div class="tab-pane" id="pane-step-4">
+                        <div class="pane-intro">
+                            <h3>Checklist Step 4: Network & Endpoint Hygiene</h3>
+                            <p>Ensure network shielding and storage fortification. Verify firewall controls and active disk encryption.</p>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="firewall_active">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Inbound Traffic Shield (Firewall)</h4>
+                                    <p class="desc-legacy">Firewall disabled or set to allow all inbound traffic without active profiles.</p>
+                                    <p class="desc-modern">Local Application Firewall active, blocking unsolicited incoming ports.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Disabled</button>
+                                    <button class="toggle-option pass" data-status="pass">Enabled</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="audit-card" data-audit-id="disk_encryption">
+                            <div class="card-left">
+                                <div class="audit-status-dot"></div>
+                                <div class="audit-details">
+                                    <h4>Data at Rest Vault (Disk Encryption)</h4>
+                                    <p class="desc-legacy">Unencrypted storage drives (Vulnerable to physical theft and data extraction).</p>
+                                    <p class="desc-modern">Full disk encryption (BitLocker / FileVault) activated and enforced with TPM/SecureEnclave.</p>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="toggle-group">
+                                    <button class="toggle-option fail active" data-status="fail">Decrypted</button>
+                                    <button class="toggle-option pass" data-status="pass">Encrypted</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Execution Matrix & Command Console -->
+            <section class="console-section card-border">
+                <div class="console-header">
+                    <h2 class="section-title"><span class="accent-number">03</span> Auditor's Toolkit Execution Matrix</h2>
+                    <div class="console-tab-indicator" id="current-cmd-type">WINDOWS POWERSHELL</div>
+                </div>
+                
+                <div class="matrix-card">
+                    <div class="matrix-info">
+                        <div class="meta-item">
+                            <span class="meta-label">Selected Verification:</span>
+                            <span class="meta-value" id="matrix-check-name">Verify Firewall</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Local Tool:</span>
+                            <span class="meta-value" id="matrix-tool-name">Get-NetFirewallProfile</span>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <code id="cmd-display-text">Get-NetFirewallProfile -Enabled True</code>
+                        <button class="copy-btn" id="btn-copy-cmd" title="Copy Command">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="terminal-shell">
+                    <div class="terminal-titlebar">
+                        <div class="term-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="term-title">interactive_blue_team_shell.exe</span>
+                    </div>
+                    <div class="terminal-body" id="term-logs">
+                        <div class="term-line system">[SYS] Select an audit item and run verification...</div>
+                    </div>
+                    <div class="terminal-controls">
+                        <button class="term-btn simulate-btn" id="btn-simulate-shell">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Run Verification Test
+                        </button>
+                        <button class="term-btn paste-btn" id="btn-open-paste-modal">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            </svg>
+                            Paste Live Console Output
+                        </button>
+                        <button class="term-btn clear-btn" id="btn-clear-term">Clear</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: CVSS assessment -->
+        <div class="right-column">
+            <!-- CVSS funnel visualizer -->
+            <section class="funnel-section card-border">
+                <h2 class="section-title"><span class="accent-number">04</span> Categorizing Risk: The CVSS Funnel</h2>
+                
+                <div class="funnel-container">
+                    <!-- Responsive Funnel Layout using SVG for perfect rendering -->
+                    <svg viewBox="0 0 400 450" class="funnel-svg">
+                        <!-- Critical Risk -->
+                        <polygon points="40,20 360,20 330,120 70,120" class="funnel-tier" id="tier-critical" />
+                        <text x="200" y="60" class="funnel-text main-txt">CRITICAL RISK</text>
+                        <text x="200" y="80" class="funnel-text sub-txt">CVSS 9.0 - 10.0</text>
+                        <text x="200" y="100" class="funnel-text desc-txt" id="crit-detail">RCE, Database Unsecured</text>
+                        
+                        <!-- High Risk -->
+                        <polygon points="73,126 327,126 297,220 103,220" class="funnel-tier" id="tier-high" />
+                        <text x="200" y="160" class="funnel-text main-txt">HIGH RISK</text>
+                        <text x="200" y="180" class="funnel-text sub-txt">CVSS 7.0 - 8.9</text>
+                        <text x="200" y="200" class="funnel-text desc-txt" id="high-detail">Unpatched Browsers, No Admin MFA</text>
+                        
+                        <!-- Medium Risk -->
+                        <polygon points="106,226 294,226 264,320 136,320" class="funnel-tier" id="tier-medium" />
+                        <text x="200" y="260" class="funnel-text main-txt">MEDIUM RISK</text>
+                        <text x="200" y="280" class="funnel-text sub-txt">CVSS 4.0 - 6.9</text>
+                        <text x="200" y="300" class="funnel-text desc-txt" id="med-detail">Permissive local rights, Missing headers</text>
+                        
+                        <!-- Low Risk -->
+                        <polygon points="139,326 261,326 230,420 170,420" class="funnel-tier" id="tier-low" />
+                        <text x="200" y="360" class="funnel-text main-txt">LOW RISK</text>
+                        <text x="200" y="380" class="funnel-text sub-txt">CVSS 0.1 - 3.9</text>
+                        <text x="200" y="400" class="funnel-text desc-txt" id="low-detail">Outdated non-essential apps</text>
+                    </svg>
+
+                    <!-- Funnel Glow Highlights -->
+                    <div class="funnel-legend">
+                        <div class="legend-indicator">
+                            <span class="legend-color crit"></span>
+                            <span>Critical: Instant Remediation Required</span>
+                        </div>
+                        <div class="legend-indicator">
+                            <span class="legend-color high"></span>
+                            <span>High: Actions planned within 48h</span>
+                        </div>
+                        <div class="legend-indicator">
+                            <span class="legend-color med"></span>
+                            <span>Medium: Mitigate during standard patches</span>
+                        </div>
+                        <div class="legend-indicator">
+                            <span class="legend-color low"></span>
+                            <span>Low: Monitor and update opportunistically</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CVSS 4.0 Calculator Sliders -->
+            <section class="calculator-section card-border">
+                <div class="calculator-header">
+                    <h2 class="section-title"><span class="accent-number">05</span> CVSS 4.0 Metric Groups</h2>
+                    <div class="score-display">
+                        <span class="score-num" id="cvss-score-value">8.5</span>
+                        <span class="score-label" id="cvss-severity-label">HIGH</span>
+                    </div>
+                </div>
+
+                <div class="metric-group">
+                    <div class="metric-group-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Intrinsic Severity (Base Metrics)
+                    </div>
+                    
+                    <div class="slider-control">
+                        <div class="slider-labels">
+                            <span>Attack Vector (AV)</span>
+                            <span class="val-badge" id="val-av">Network (0.85)</span>
+                        </div>
+                        <input type="range" min="0" max="3" value="3" class="cyber-slider" id="slider-av">
+                        <div class="slider-ticks">
+                            <span>Physical</span>
+                            <span>Local</span>
+                            <span>Adjacent</span>
+                            <span>Network</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-labels">
+                            <span>User Interaction (UI)</span>
+                            <span class="val-badge" id="val-ui">None (0.85)</span>
+                        </div>
+                        <input type="range" min="0" max="2" value="2" class="cyber-slider" id="slider-ui">
+                        <div class="slider-ticks">
+                            <span>Required</span>
+                            <span>Passive</span>
+                            <span>None</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-group">
+                    <div class="metric-group-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                        Current Exploit Landscape (Threat)
+                    </div>
+                    
+                    <div class="slider-control">
+                        <div class="slider-labels">
+                            <span>Exploit Maturity (E)</span>
+                            <span class="val-badge" id="val-e">Attacked (1.0)</span>
+                        </div>
+                        <input type="range" min="0" max="2" value="2" class="cyber-slider" id="slider-e">
+                        <div class="slider-ticks">
+                            <span>Unproven</span>
+                            <span>PoC</span>
+                            <span>Active/Attacked</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-group">
+                    <div class="metric-group-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                        Organizational Context (Environmental)
+                    </div>
+                    
+                    <div class="slider-control">
+                        <div class="slider-labels">
+                            <span>Confidentiality Requirement (CR)</span>
+                            <span class="val-badge" id="val-cr">High (1.0)</span>
+                        </div>
+                        <input type="range" min="0" max="2" value="2" class="cyber-slider" id="slider-cr">
+                        <div class="slider-ticks">
+                            <span>Low</span>
+                            <span>Medium</span>
+                            <span>High</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bottom Section: Report & Standards Alignment -->
+    <section class="bottom-section card-border">
+        <div class="standards-bar">
+            <h3>Enterprise Compliance Standards Mapping:</h3>
+            <div class="standard-chips">
+                <div class="standard-chip" id="chip-iso">
+                    <span class="std-name">ISO 27001:2022</span>
+                    <span class="std-desc">Annex A 8.9 & 8.16</span>
+                    <span class="std-pct" id="iso-pct">0%</span>
+                </div>
+                <div class="standard-chip" id="chip-soc">
+                    <span class="std-name">SOC 2 Type II</span>
+                    <span class="std-desc">Trust Criteria CC6 & CC7</span>
+                    <span class="std-pct" id="soc-pct">0%</span>
+                </div>
+                <div class="standard-chip" id="chip-cis">
+                    <span class="std-name">CIS Controls v8</span>
+                    <span class="std-desc">Controls 1 & 2 (Assets)</span>
+                    <span class="std-pct" id="cis-pct">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="report-controls-header">
+            <h2 class="section-title"><span class="accent-number">06</span> Live 1-Page Vulnerability Report</h2>
+            <div class="report-actions">
+                <button class="action-btn text-btn" id="btn-export-md">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Markdown (.md)
+                </button>
+                <button class="action-btn text-btn" id="btn-export-json">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    </svg>
+                    Export JSON
+                </button>
+                <button class="action-btn active-btn" id="btn-print-report">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Print / Save PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Printable and viewable 1-page report layout -->
+        <div class="report-wrapper" id="printable-report">
+            <div class="report-header">
+                <div class="rep-title-group">
+                    <h2>SYSTEM VULNERABILITY REPORT</h2>
+                    <p class="rep-subtitle">DECODELABS CYBER SECURITY TRACK &mdash; GATEKEEPER COMPLIANCE</p>
+                </div>
+                <div class="rep-meta-grid">
+                    <div class="rep-meta-col">
+                        <strong>Target Machine OS:</strong> <span id="rep-val-os">Windows 11</span>
+                    </div>
+                    <div class="rep-meta-col">
+                        <strong>Audit Date:</strong> <span id="rep-val-date">2026-06-20</span>
+                    </div>
+                    <div class="rep-meta-col">
+                        <strong>Compliance Score:</strong> <span id="rep-val-score">0 / 8 Passed</span>
+                    </div>
+                    <div class="rep-meta-col">
+                        <strong>Max Severity Rating:</strong> <span id="rep-val-severity">MEDIUM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-body-grid">
+                <!-- Section 1: Flaws Found (The Diagnosis) -->
+                <div class="report-sec card-sub">
+                    <h3 class="rep-sec-title">Section 1: Flaws Found (The Diagnosis)</h3>
+                    <p class="rep-sec-intro">The following security vulnerabilities, unpatched services, or unsafe configurations were discovered during the local machine inspection:</p>
+                    <ul class="findings-list" id="rep-list-flaws">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+
+                <!-- Section 2: Remediation Actions (The Treatment) -->
+                <div class="report-sec card-sub">
+                    <h3 class="rep-sec-title">Section 2: Remediation Actions (The Treatment)</h3>
+                    <p class="rep-sec-intro">Execute the following technical actions to harden the system perimeter and resolve detected vulnerabilities:</p>
+                    <ul class="findings-list" id="rep-list-remediations">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+
+                <!-- Section 3: Hardened Verification (The Proof) -->
+                <div class="report-sec card-sub full-width">
+                    <h3 class="rep-sec-title">Section 3: Hardened Verification (The Proof)</h3>
+                    <p class="rep-sec-intro">Run verification checks and compare command outputs. The baseline states are valid when output flags match below:</p>
+                    <div class="verification-proof-box" id="rep-box-verification">
+                        <!-- Dynamic content -->
+                    </div>
+                    <div class="report-footer-signature">
+                        <div class="sig-line">
+                            <span class="label">Auditor Signature:</span>
+                            <span class="value signature-font">Blue Team Auditor</span>
+                        </div>
+                        <div class="sig-line">
+                            <span class="label">Status:</span>
+                            <span class="value" id="rep-status-badge">NOT SECURED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for pasting Live Console Output -->
+    <div class="modal-overlay" id="paste-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Paste Terminal Log Output</h3>
+                <button class="modal-close-btn" id="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Paste the actual console output from your terminal/PowerShell run of the command shown. Our parser will inspect it for compliance patterns (e.g. searching for <code>State: 1</code>, <code>fdesetup is On</code>, or <code>Enabled: True</code>).</p>
+                <textarea id="modal-paste-area" placeholder="Paste terminal output here..." class="cyber-textarea"></textarea>
+                <div class="modal-hint" id="modal-parser-hint">
+                    Hint: To test firewall, paste output containing "Enabled : True" (Windows) or "State: 1" (macOS).
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" id="btn-cancel-modal">Cancel</button>
+                <button class="modal-btn save" id="btn-parse-modal">Parse & Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>
